@@ -113,4 +113,33 @@ Ask me for anything you can't determine from the code (backend details, store li
 
 **Open Pass 1 item:** **S11** — Release may fall back to in-memory SwiftData without user warning if disk store fails. Options: (A) blocking error UI in Release, (B) log + optional alert.
 
-**Passes 2–3:** Not yet run. Reply `continue` to run B1–B10, then B11–B20.
+### Pass 2 snapshot (B1–B10)
+
+| Fail | Blocker |
+|------|---------|
+| B1 | App icon 1024 includes sage canvas — need icon-only asset |
+| B2 | No ASC screenshots in repo |
+| B4 | No hosted privacy policy URL in app |
+| B6 | Onboarding not skippable |
+| B9 | Paywall missing Terms + Privacy links |
+
+**Pass:** B3 (draft keywords), B5, B7, B8, B10
+
+### Pass 3 snapshot (B11–B20)
+
+| Fail | Blocker |
+|------|---------|
+| B11 | Light-only `LCColors.paper` backgrounds |
+| B13 | No offline UX / scan retry on error |
+| B15 | No crash reporting SDK |
+| B16 | No analytics funnel |
+| B19 | TestFlight not documented in repo |
+| B20 | 5.1 privacy, 3.1 disclosures, 2.3.1 icon metadata |
+
+**Pass / N/A:** B12, B14, B17 (no accounts), B18 (VoiceOver checklist + tokens)
+
+### Combined verdict (last run)
+
+**Don't ship** until B4, B2, B9, B1 addressed. Security **conditional** (S11 open).
+
+**Reviewer note:** Manual UPC `036000291452`; StoreKit `LabelCheck.storekit`.
