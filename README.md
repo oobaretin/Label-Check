@@ -85,4 +85,6 @@ Unit tests cover barcode normalization and processing score behavior.
 
 ## Legal
 
+- [Privacy Policy](docs/privacy.md) · [Terms of Use](docs/terms.md) (in-app links open these on GitHub until you host on a custom domain)
+
 Product data © contributors to Open Food Facts (ODbL). USDA data via FoodData Central when enabled. Label Check does not provide medical, diagnosis, or treatment guidance—always verify packaging and consult qualified professionals for dietary needs.

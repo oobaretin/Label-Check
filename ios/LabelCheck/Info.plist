@@ -33,5 +33,7 @@
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Label Check uses the camera to scan product barcodes.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

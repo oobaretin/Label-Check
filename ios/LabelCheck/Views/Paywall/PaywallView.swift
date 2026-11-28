@@ -5,6 +5,7 @@ struct PaywallView: View {
     @EnvironmentObject private var appState: AppState
     @Environment(\.dismiss) private var dismiss
     @State private var viewModel = PaywallViewModel()
+    @State private var restoreNotice: String?
 
     var body: some View {
         NavigationStack {
@@ -39,6 +40,13 @@ struct PaywallView: View {
                         LCErrorBanner(message: error) {
                             viewModel.errorMessage = nil
                         }
+                    }
+
+                    if let restoreNotice {
+                        Text(restoreNotice)
+                            .font(.caption)
+                            .foregroundStyle(LCAccessibility.secondaryText)
+                            .accessibilityLabel(restoreNotice)
                     }
 
                     legalFooter
@@ -136,7 +144,14 @@ struct PaywallView: View {
             }
 
             Button("Restore purchases") {
-                Task { await appState.subscription.restore() }
+                Task {
+                    restoreNotice = nil
+                    await appState.subscription.restore()
+                    restoreNotice = appState.isPro
+                        ? "Purchases restored."
+                        : "No active subscription found for this Apple ID."
+                    if appState.isPro { LCHaptics.success() }
+                }
             }
             .font(.caption)
             .foregroundStyle(LCColors.charcoal.opacity(0.55))
@@ -148,9 +163,16 @@ struct PaywallView: View {
     }
 
     private var legalFooter: some View {
-        Text("Subscriptions renew automatically. Manage in Settings › Apple ID › Subscriptions.")
+        VStack(alignment: .leading, spacing: LCSpacing.xs) {
+            Text("Subscriptions auto-renew until canceled. Manage in Settings › Apple ID › Subscriptions.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+            HStack(spacing: LCSpacing.md) {
+                Link("Terms of Use", destination: LegalURLs.terms)
+                Link("Privacy Policy", destination: LegalURLs.privacy)
+            }
             .font(.caption2)
-            .foregroundStyle(.tertiary)
+        }
     }
 
     private func purchase(_ product: Product) async {

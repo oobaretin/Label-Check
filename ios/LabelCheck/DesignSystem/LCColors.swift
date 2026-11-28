@@ -7,11 +7,20 @@ enum LCColors {
     static let paper = Color(hex: 0xFAFAF8)
     static let charcoal = Color(hex: 0x1E2421)
 
-    static let background = paper
     static let accent = leaf
     static let accentMuted = sage
-    static let primaryText = charcoal
     static let destructive = Color(red: 0.75, green: 0.22, blue: 0.22)
+
+    /// Adaptive surfaces (dark mode safe).
+    static var background: Color { Color(uiColor: .systemGroupedBackground) }
+    static var cardBackground: Color { Color(uiColor: .secondarySystemGroupedBackground) }
+    static var primaryText: Color { Color.primary }
+    static var secondaryLabel: Color { Color.secondary }
+
+    /// Brand-tinted muted fill that works on light/dark.
+    static var accentMutedAdaptive: Color {
+        leaf.opacity(0.18)
+    }
 }
 
 extension Color {

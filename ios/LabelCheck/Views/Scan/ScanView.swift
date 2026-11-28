@@ -9,6 +9,11 @@ struct ScanView: View {
     @State private var statusSymbol = "barcode.viewfinder"
     @Namespace private var productHeroNamespace
 
+    private var retryBarcode: String {
+        if !viewModel.lastAttemptedBarcode.isEmpty { return viewModel.lastAttemptedBarcode }
+        return viewModel.manualCode
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: LCSpacing.md) {
@@ -21,7 +26,7 @@ struct ScanView: View {
 
                 if let error = viewModel.errorMessage {
                     LCErrorBanner(message: error) {
-                        viewModel.clearError()
+                        Task { await performLookup(barcode: retryBarcode) }
                     }
                 }
 
@@ -144,6 +149,10 @@ struct ScanView: View {
     }
 
     private func performLookup(barcode: String) async {
+        guard appState.network.isConnected else {
+            viewModel.setOfflineError()
+            return
+        }
         viewModel.clearError()
         let enrich = appState.settings.enrichWithUSDA && !appState.settings.usdaAPIKey.isEmpty
         guard let product = await viewModel.lookup(

@@ -16,6 +16,7 @@ final class ScanViewModel {
     var manualCode = ""
     var showManualEntry = false
     var scannerAvailable = false
+    private(set) var lastAttemptedBarcode = ""
 
     private var lookupTask: Task<ScannedProduct?, Never>?
 
@@ -55,6 +56,7 @@ final class ScanViewModel {
         }
 
         lookupTask?.cancel()
+        lastAttemptedBarcode = digits
         phase = .loading(barcode: digits)
         LCHaptics.light()
 
@@ -75,6 +77,10 @@ final class ScanViewModel {
                 return nil
             } catch is CancellationError {
                 return nil
+            } catch let urlError as URLError where urlError.code == .notConnectedToInternet {
+                phase = .error("You're offline. Check your connection and try again.")
+                LCHaptics.warning()
+                return nil
             } catch {
                 phase = .error(error.localizedDescription)
                 LCHaptics.warning()
@@ -89,6 +95,11 @@ final class ScanViewModel {
         if case .error = phase {
             phase = .idle
         }
+    }
+
+    func setOfflineError() {
+        phase = .error("You're offline. Check your connection and try again.")
+        LCHaptics.warning()
     }
 
     func cancelLookup() {

@@ -6,6 +6,7 @@ struct OnboardingView: View {
     @State private var successPulse = false
 
     var body: some View {
+        NavigationStack {
         VStack(spacing: 0) {
             LabelCheckBrandHeader()
                 .padding(.horizontal, LCSpacing.lg)
@@ -51,8 +52,20 @@ struct OnboardingView: View {
             .background(LCColors.sage.opacity(0.45))
         }
         .background(LCColors.background)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Skip") {
+                    successPulse = true
+                    appState.completeOnboarding()
+                }
+                .font(LabelCheckTypography.scalable(.body))
+                .accessibilityLabel("Skip onboarding")
+            }
+        }
         .task {
             await viewModel.runRevealSequence()
+        }
         }
     }
 }

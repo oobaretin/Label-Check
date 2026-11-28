@@ -124,11 +124,17 @@ struct SettingsView: View {
     }
 
     private var legalSection: some View {
-        Section("Legal") {
+        Section {
+            Link("Privacy Policy", destination: LegalURLs.privacy)
+                .font(LabelCheckTypography.scalable(.body))
+            Link("Terms of Use", destination: LegalURLs.terms)
+                .font(LabelCheckTypography.scalable(.body))
             Text("Label Check shows label and processing information for general education only. It is not medical advice, diagnosis, or treatment. Always read official packaging and consult a qualified professional for dietary needs.")
                 .font(LabelCheckTypography.scalable(.caption))
                 .foregroundStyle(LCAccessibility.secondaryText)
                 .accessibilityLabel("Disclaimer. Label Check is informational only, not medical advice.")
+        } header: {
+            Text("Legal & privacy")
         }
     }
 

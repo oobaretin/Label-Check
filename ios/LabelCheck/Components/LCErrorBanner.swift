@@ -17,6 +17,7 @@ struct LCErrorBanner: View {
 
                 if let onRetry {
                     Button("Try again", action: onRetry)
+                        .accessibilityHint("Retries the last action")
                         .font(.subheadline.weight(.semibold))
                         .accessibilityHint("Reloads your pantry shelf")
                 }

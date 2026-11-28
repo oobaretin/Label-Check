@@ -10,20 +10,24 @@ final class AppState: ObservableObject {
     @Published var subscription: SubscriptionManager
     @Published var settings: AppSettings
     @Published var lookup: ProductLookupService
+    @Published var storageIsEphemeral: Bool
+
+    let network = NetworkMonitor()
 
     func reloadLookup() {
         let key = settings.usdaAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
         lookup = ProductLookupService(usdaAPIKey: key.isEmpty ? nil : key)
     }
 
-    init(modelContext: ModelContext) {
+    init(modelContext: ModelContext, storageIsEphemeral: Bool = false) {
+        self.storageIsEphemeral = storageIsEphemeral
         hasCompletedOnboarding = UserDefaults.standard.bool(forKey: AppKeys.onboardingDone)
-        let usdaKey = UserDefaults.standard.string(forKey: AppKeys.usdaAPIKey)
         pantry = PantryStore(modelContext: modelContext)
         flaggedIngredients = FlaggedIngredientsStore(modelContext: modelContext)
         subscription = SubscriptionManager()
         settings = AppSettings()
-        lookup = ProductLookupService(usdaAPIKey: usdaKey)
+        let usdaKey = settings.usdaAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        lookup = ProductLookupService(usdaAPIKey: usdaKey.isEmpty ? nil : usdaKey)
     }
 
     func completeOnboarding() {

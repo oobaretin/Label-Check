@@ -4,10 +4,12 @@ import SwiftUI
 @main
 struct LabelCheckApp: App {
     private let container: ModelContainer
+    private let storageIsEphemeral: Bool
     @StateObject private var appState: AppState
 
     init() {
         let container: ModelContainer
+        var ephemeral = false
         if let persistent = try? LabelCheckModelContainer.make() {
             container = persistent
         } else if let fallback = try? ModelContainer(
@@ -15,11 +17,16 @@ struct LabelCheckApp: App {
             configurations: ModelConfiguration(isStoredInMemoryOnly: true)
         ) {
             container = fallback
+            ephemeral = true
         } else {
             fatalError("SwiftData container could not be created.")
         }
         self.container = container
-        _appState = StateObject(wrappedValue: AppState(modelContext: container.mainContext))
+        self.storageIsEphemeral = ephemeral
+        _appState = StateObject(wrappedValue: AppState(
+            modelContext: container.mainContext,
+            storageIsEphemeral: ephemeral
+        ))
     }
 
     var body: some Scene {
