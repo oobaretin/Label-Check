@@ -25,8 +25,9 @@ final class AppState: ObservableObject {
         pantry = PantryStore(modelContext: modelContext)
         flaggedIngredients = FlaggedIngredientsStore(modelContext: modelContext)
         subscription = SubscriptionManager()
-        settings = AppSettings()
-        let usdaKey = settings.usdaAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        let appSettings = AppSettings()
+        let usdaKey = appSettings.usdaAPIKey.trimmingCharacters(in: .whitespacesAndNewlines)
+        settings = appSettings
         lookup = ProductLookupService(usdaAPIKey: usdaKey.isEmpty ? nil : usdaKey)
     }
 
