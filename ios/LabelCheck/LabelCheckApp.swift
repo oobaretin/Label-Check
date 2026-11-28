@@ -10,12 +10,13 @@ struct LabelCheckApp: App {
         let container: ModelContainer
         if let persistent = try? LabelCheckModelContainer.make() {
             container = persistent
+        } else if let fallback = try? ModelContainer(
+            for: PantryItem.self, ScanHistoryEntry.self, FlaggedIngredient.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        ) {
+            container = fallback
         } else {
-            // PLACEHOLDER: in-memory store if disk container fails (e.g. corrupted store).
-            container = try! ModelContainer(
-                for: PantryItem.self, ScanHistoryEntry.self, FlaggedIngredient.self,
-                configurations: ModelConfiguration(isStoredInMemoryOnly: true)
-            )
+            fatalError("SwiftData container could not be created.")
         }
         self.container = container
         _appState = StateObject(wrappedValue: AppState(modelContext: container.mainContext))

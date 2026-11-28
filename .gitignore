@@ -32,6 +32,7 @@ Package.resolved
 *.xcconfig.local
 .env
 .env.*
+!.env.example
 
 # IDE
 .idea/
